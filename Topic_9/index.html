@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 9: Зміна вмісту елементів</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .box { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  
+  // Завдання 1: html()
+  $("#but1").click(function() {
+    $("#par1").html("<b>Текст першого абзацу змінено!</b>");
+  });
+  $("#but2").click(function() {
+    $("#par2").html("<i>Текст другого абзацу змінено!</i>");
+  });
+  $("#but3").click(function() {
+    alert($("#par1").html());
+  });
+  $("#but4").click(function() {
+    alert($("#par2").html());
+  });
+
+  // Завдання 2: text()
+  $("#btn-text").click(function() {
+    $(".yes-p").text("No");
+    $("#text-span").text("Так / Ні");
+  });
+
+  // Завдання 3: val()
+  $("#btn-val").click(function() {
+    $(".firstTest input").val("Нове значення");
+    
+    // Змінюємо значення атрибута елементів input всередині secondTest
+    // і вибираємо елементи списку select
+    $(".secondTest input[type='checkbox']").val("newCheck");
+    $(".secondTest input[type='radio']").val("newRadio");
+    
+    // Вибираємо елементи select. Встановлюємо multiple вибір
+    $("select").val(["Option2", "Option4"]);
+  });
+
+});
+</script>
+</head>
+<body>
+
+<div class="box">
+  <h3>Завдання 1: html()</h3>
+  <p id="par1"> Я перший абзац. </p>
+  <p id="par2"> Я другий абзац. </p>
+  <input id="but1" type="button" value="Змінити текст першого абзацу" />
+  <input id="but2" type="button" value="Змінити текст другого абзацу" />
+  <br/> <br/>
+  <input id="but3" type="button" value="Дізнатися текст першого абзацу" />
+  <input id="but4" type="button" value="Дізнатися текст другого абзацу" />
+</div>
+
+<div class="box">
+  <h3>Завдання 2: text()</h3>
+  <button id="btn-text">Клік (Змінити Yes на No)</button>
+  <p class="yes-p">Yes</p>
+  <p class="yes-p">Yes</p>
+  <p class="yes-p">Yes</p>
+  <span id="text-span">Тут буде "Так / Ні"</span>
+</div>
+
+<div class="box">
+  <h3>Завдання 3: val()</h3>
+  <button id="btn-val">Клік (Змінити val)</button>
+  <div class="firstTest">
+    <input type="text" value="firstELement">
+    <input type="text" value="secondELement"><br><br>
+  </div>
+  <div class="secondTest">
+    <input type="checkbox" name="checkboxname" value="check1">check1
+    <input type="checkbox" name="checkboxname" value="check2">check2
+    <input type="radio" name="radio" value="radio1">radio1
+    <input type="radio" name="radio" value="radio2">radio2
+  </div>
+  <select multiple style="height: 100px; width: 100px;">
+    <option selected>Option1</option>
+    <option>Option2</option>
+    <option selected>Option3</option>
+    <option>Option4</option>
+  </select>
+</div>
+
+</body>
+</html>

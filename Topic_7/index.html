@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 7: Обробники подій jQuery</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .box { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+  .table-box table { border-collapse: collapse; }
+  .table-box td, .table-box th { border: 1px solid #999; padding: 5px; cursor: pointer; }
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  
+  // Події через окремі методи
+  // 1. При натисканні на кожен абзац виводити його вміст
+  $(".task1-p").click(function() {
+    alert($(this).text());
+  });
+
+  // 2-3. Прив'язати всім посиланням подію hover. Після першого наведення відв'язати
+  $("a.task2-a").hover(
+    function() {
+      // mouseenter
+      var href = $(this).attr("href");
+      $(this).text($(this).text() + " (" + href + ")");
+      // Відв'язуємо, щоб спрацювало лише раз
+      $(this).off("mouseenter mouseleave"); 
+      // Або можна було використати .one('mouseenter', ...)
+    },
+    function() {} // mouseleave (not needed since we unbind immediately, but kept for signature)
+  );
+
+  // 4. INPUT blur -> вивести value в абзац #test
+  $(".task4-input").blur(function() {
+    $("#test").text($(this).val());
+  });
+
+  // 5. INPUT click -> alert value (тільки 1 раз)
+  $(".task4-input").one("click", function() {
+    alert($(this).val());
+  });
+
+  // 6-7. Абзаци з числами
+  // По першому кліку з'являється квадрат. По подвійному - подвоєння (теж 1 раз).
+  $(".task6-num").one("click", function() {
+    var num = parseInt($(this).text());
+    $(this).text(num * num);
+  });
+
+  $(".task6-num").one("dblclick", function() {
+    var num = parseInt($(this).text());
+    $(this).text(num * 2);
+  });
+
+  // Завдання на методи on і off (аналогічно 2-3, але використовуємо on)
+  $("a.task-on-off").on("mouseenter", function handler() {
+    var href = $(this).attr("href");
+    $(this).text($(this).text() + " (" + href + ")");
+    $(this).off("mouseenter", handler);
+  });
+
+  // Завдання на методи one
+  $(".task-one-p").one("click", function() {
+    $(this).text($(this).text() + "!");
+  });
+
+  // Завдання на делегування через on
+  // 1. Дан ul, в ньому кілька li. Кнопка додає новий li. Делегування на ul.
+  $("#add-li-btn").click(function() {
+    $("#delegation-ul").append("<li>Новий пункт</li>");
+  });
+
+  $("#delegation-ul").on("click", "li", function() {
+    $(this).text($(this).text() + "!");
+  });
+
+  // 2. Таблиця з користувачами. Делегування на table. Форма додає рядок.
+  $("#add-user-btn").click(function() {
+    var name = $("#user-name").val();
+    var surname = $("#user-surname").val();
+    if (name && surname) {
+      $("#user-table").append("<tr><td>" + name + "</td><td>" + surname + "</td></tr>");
+    }
+  });
+
+  $("#user-table").on("click", "td", function() {
+    var newVal = prompt("Змінити значення комірки:", $(this).text());
+    if (newVal !== null) {
+      $(this).text(newVal);
+    }
+  });
+
+});
+</script>
+</head>
+<body>
+
+<div class="box">
+  <h3>Завдання 1: Клік по абзацу</h3>
+  <p class="task1-p">Це перший абзац.</p>
+  <p class="task1-p">Це другий абзац.</p>
+</div>
+
+<div class="box">
+  <h3>Завдання 2-3, on/off: Hover на посилання</h3>
+  <a href="https://google.com" class="task2-a">Посилання 1 (hover)</a><br><br>
+  <a href="https://yahoo.com" class="task-on-off">Посилання 2 (on/off)</a>
+</div>
+
+<div class="box">
+  <h3>Завдання 4-5: Input події (blur, click 1 раз)</h3>
+  <input type="text" class="task4-input" value="Значення 1">
+  <input type="text" class="task4-input" value="Значення 2">
+  <p id="test" style="color:red;">Сюди виведеться value при blur</p>
+</div>
+
+<div class="box">
+  <h3>Завдання 6-7: Абзаци з числами (click -> квадрат, dblclick -> подвоєння)</h3>
+  <p class="task6-num">2</p>
+  <p class="task6-num">5</p>
+  <p class="task6-num">10</p>
+</div>
+
+<div class="box">
+  <h3>Завдання на метод one</h3>
+  <p class="task-one-p">Цей абзац отримає знак оклику після кліку.</p>
+  <p class="task-one-p">Цей теж.</p>
+</div>
+
+<div class="box">
+  <h3>Завдання на делегування (список)</h3>
+  <ul id="delegation-ul">
+    <li>Пункт 1</li>
+    <li>Пункт 2</li>
+  </ul>
+  <button id="add-li-btn">Додати пункт</button>
+</div>
+
+<div class="box table-box">
+  <h3>Завдання на делегування (таблиця)</h3>
+  <table id="user-table">
+    <tr><th>Ім'я</th><th>Прізвище</th></tr>
+    <tr><td>Іван</td><td>Іванов</td></tr>
+    <tr><td>Петро</td><td>Петров</td></tr>
+  </table>
+  <br>
+  <input type="text" id="user-name" placeholder="Ім'я">
+  <input type="text" id="user-surname" placeholder="Прізвище">
+  <button id="add-user-btn">Додати користувача</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 5: Завдання 1-3</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .box { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+  .group { display: inline-block; vertical-align: top; margin-right: 20px; }
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  // Завдання 1: Сортування в першій групі по полю «Прізвище», в другій по полю «Вік»
+  // Використовуємо звичайний масив об'єктів і sort, оскільки $.uniqueSort сортує лише по порядку DOM
+  var group1 = [
+    { name: "Шевченко", age: 22 },
+    { name: "Антонов", age: 19 },
+    { name: "Коваль", age: 25 }
+  ];
+  
+  var group2 = [
+    { name: "Григоренко", age: 24 },
+    { name: "Бойко", age: 20 },
+    { name: "Василенко", age: 21 }
+  ];
+
+  group1.sort((a, b) => a.name.localeCompare(b.name));
+  group2.sort((a, b) => a.age - b.age);
+
+  $.each(group1, function(i, st) { $("#g1-result").append("<li>" + st.name + " (" + st.age + ")</li>"); });
+  $.each(group2, function(i, st) { $("#g2-result").append("<li>" + st.name + " (" + st.age + ")</li>"); });
+
+  // Завдання 2: Створити масив з 10 цифр. map -> множимо на індекс. Виводим парні і непарні
+  var digits = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  var mappedDigits = $.map(digits, function(value, index) {
+    return value * index;
+  });
+  
+  var evens = $.grep(mappedDigits, function(v) { return v % 2 === 0; });
+  var odds = $.grep(mappedDigits, function(v) { return v % 2 !== 0; });
+  
+  $("#task2-result").html(
+    "Початковий масив: " + digits.join(", ") + "<br>" +
+    "Після map (множення на індекс): " + mappedDigits.join(", ") + "<br>" +
+    "Парні числа: " + evens.join(", ") + "<br>" +
+    "Непарні числа: " + odds.join(", ")
+  );
+
+  // Завдання 3: Створити 2 об'єкта з 7 пар «ключ» - «значення» з однаковими ключами
+  var obj1 = { k1: "A", k2: "B", k3: "C", k4: "D", k5: "E", k6: "F", k7: "G" };
+  var obj2 = { k1: "1", k2: "2", k3: "3", k4: "4", k5: "5", k6: "6", k7: "7" };
+  
+  // Об'єднання за допомогою $.extend
+  var mergedObj = $.extend({}, obj1, obj2);
+  
+  $("#task3-result").text(JSON.stringify(mergedObj));
+
+});
+</script>
+</head>
+<body>
+
+<div class="box">
+  <h3>Завдання 1: Сортування 2 груп студентів</h3>
+  <div class="group">
+    <h4>Група 1 (за прізвищем)</h4>
+    <ul id="g1-result"></ul>
+  </div>
+  <div class="group">
+    <h4>Група 2 (за віком)</h4>
+    <ul id="g2-result"></ul>
+  </div>
+</div>
+
+<div class="box">
+  <h3>Завдання 2: $.map та $.grep</h3>
+  <p id="task2-result"></p>
+</div>
+
+<div class="box">
+  <h3>Завдання 3: $.extend двох об'єктів</h3>
+  <p id="task3-result"></p>
+</div>
+
+</body>
+</html>

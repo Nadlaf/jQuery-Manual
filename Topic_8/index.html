@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 8: Анімація в jQuery</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .box { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+  #wrap1 { height: 100px; background-color: lightgreen; overflow: hidden; }
+  
+  .anim-container { position: relative; width: 400px; height: 100px; border: 1px solid #000; margin-top: 10px; }
+  .black-square { width: 40px; height: 40px; background-color: black; color: white; text-align: center; line-height: 40px; position: absolute; top: 30px; }
+  #sq1 { left: 10px; }
+  #sq2 { left: 100px; }
+  #sq3 { left: 190px; }
+  #sq4 { left: 280px; }
+  #red-square { width: 40px; height: 40px; background-color: red; position: absolute; top: 30px; left: 10px; z-index: 10; opacity: 0.7; }
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  
+  // 1. Зникання і з'явлення
+  $("#but1").click(function() {
+    $("#par1").fadeOut();
+  });
+  $("#but2").click(function() {
+    $("#par1").fadeIn();
+  });
+
+  // 2. fadeTo при наведенні
+  $("#par2").hover(
+    function() {
+      $(this).stop(true, true).fadeTo(3000, 0.2);
+    },
+    function() {
+      $(this).stop(true, true).fadeTo(400, 1.0); // Повернення швидко
+    }
+  );
+
+  // 3. Зменшення/збільшення висоти animate()
+  var originalHeight = $("#wrap1").height();
+  
+  $("#but3").click(function() {
+    $("#wrap1").animate({ height: 0 }, 5000);
+  });
+  
+  $("#but4").click(function() {
+    $("#wrap1").animate({ height: originalHeight }, 7000);
+  });
+
+  // 4. Переміщення червоного квадрата
+  $("#but5").click(function() {
+    $("#red-square")
+      .animate({ left: "100px" }, 1000)
+      .animate({ left: "190px" }, 1000)
+      .animate({ left: "280px" }, 1000)
+      .animate({ left: "10px" }, 1000); // Повернення
+  });
+
+});
+</script>
+</head>
+<body>
+
+<div class="box">
+  <h3>Завдання 1: Зникання і з'явлення</h3>
+  <p id="par1">Навчальний заклад було відкрито в 1966 році відповідно до Постанови Ради Міністрів СРСР від 07 листопада 1963 р. № 1210 на виробничій базі Черкаського хімічного комбінату (зараз – ПАТ «Азот»). Перша назва – технічне училище № 2 м. Черкаси.</p>
+  <button id="but1">Зникнути (but1)</button>
+  <button id="but2">З'явитися (but2)</button>
+</div>
+
+<div class="box">
+  <h3>Завдання 2: fadeTo</h3>
+  <p id="par2">В подальшому заклад реорганізовувався: у 1984 р. – у середнє професійно-технічне училище № 10 м. Черкаси, у 1991 р. – вище професійне училище № 10 м. Черкаси. 1985 року добудовано навчальний корпус № 2, у 2011р. завершено реконструкцію навчального корпусу №1.</p>
+</div>
+
+<div class="box">
+  <h3>Завдання 3: animate() висоти</h3>
+  <div id="wrap1">
+    <span id="wrap1-span">Перші 25 років</span> своєї діяльності навчальний заклад займався підготовкою фахівців, в основному, для ПАТ «Азот».
+    Найбільш відомими випускниками тих років були Корчака Микола Іванович (головний інженер ПАТ «Азот»), 
+    <span id="wrap1-span2">Шепель Володимир Петрович</span> (голова Ради Черкаської обласної профспілки працівників хімічної і нафтохімічної галузей промисловості), 
+    <span id="wrap1-span3">Шолудько Петро Іванович</span> (начальник цеху контрольно-вимірювальних приладів і автоматики ПАТ «Азот»), 
+    <span id="wrap1-span4">Калько Тетяна Георгіївна</span> (майстер виробничого навчання технічного училища № 2 м. Черкаси).
+  </div>
+  <br>
+  <button id="but3">Зменшити висоту (but3)</button>
+  <button id="but4">Повернути висоту (but4)</button>
+</div>
+
+<div class="box">
+  <h3>Завдання 4: Анімація квадрата</h3>
+  <button id="but5">Запустити анімацію (but5)</button>
+  <div class="anim-container">
+    <div class="black-square" id="sq1">1</div>
+    <div class="black-square" id="sq2">2</div>
+    <div class="black-square" id="sq3">3</div>
+    <div class="black-square" id="sq4">4</div>
+    <div id="red-square"></div>
+  </div>
+</div>
+
+</body>
+</html>

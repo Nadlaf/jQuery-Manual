@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 6: Завдання 1-3</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .box { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  
+  // Завдання 1
+  $("#btn-each-1").click(function() {
+    var out = "<b>$.each($('.name')):</b><br>";
+    $.each($('.name'), function(index, value) {
+      out += "Індекс: " + index + ", Текст: " + $(value).text() + "<br>";
+    });
+    $("#res-1").html(out);
+  });
+
+  $("#btn-each-2").click(function() {
+    var out = "<b>$('.name').each():</b><br>";
+    $('.name').each(function(index, value) {
+      out += "Індекс: " + index + ", Текст: " + $(this).text() + "<br>";
+    });
+    $("#res-1").html(out);
+  });
+
+  // Завдання 2
+  $("#btn-each-child").click(function() {
+    var out = "";
+    $("#myList").children().each(function(index) {
+      out += "Дочірній елемент " + index + ": " + $(this).text() + "<br>";
+    });
+    $("#res-2").html(out);
+  });
+
+  // Завдання 3
+  $("#btn-last-index").click(function() {
+    var lastIndex = -1;
+    var lastText = "";
+    var total = $('.name').length;
+    
+    $('.name').each(function(index) {
+      if (index === total - 1) {
+        lastIndex = index;
+        lastText = $(this).text();
+      }
+    });
+    $("#res-3").html("Останній індекс: " + lastIndex + ", Текст: " + lastText);
+  });
+
+});
+</script>
+</head>
+<body>
+
+<div class="box">
+  <h3>Дані для завдання 1 і 3</h3>
+  <div class="name">Raspberry pi</div>
+  <div>single-board compute</div>
+  <div class="name">Intel Galileo Gen2</div>
+  <div class="price">19$</div>
+  <div class="name">Pine A64 Plus</div>
+  
+  <br>
+  <button id="btn-each-1">Спосіб 1: $.each</button>
+  <button id="btn-each-2">Спосіб 2: .each</button>
+  <button id="btn-last-index">Завдання 3: Останній індекс</button>
+  <p id="res-1"></p>
+  <p id="res-3"></p>
+</div>
+
+<div class="box">
+  <h3>Дані для завдання 2</h3>
+  <ul id="myList">
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+  <button id="btn-each-child">Перебрати дочірні</button>
+  <p id="res-2"></p>
+</div>
+
+</body>
+</html>

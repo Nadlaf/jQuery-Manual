@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 2: Завдання 1</title>
+<style type="text/css">
+#wrap1 {
+  border-style: solid;
+  border-width: 1px;
+  width: 350px;
+  font-size: 20px;
+}
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function(){
+  // Елемента з id = meadow
+  $("#meadow").css({'color': 'red', 'font-size': '24px'});
+  
+  // Елемента з class = rainbow
+  $(".rainbow").css({'color': 'orange', 'font-size': '24px'});
+  
+  // Елемента з id = future знаходиться всередині елемента з id = fut
+  $("#fut #future").css({'color': 'green', 'font-size': '24px'});
+  
+  // Елемента має атрибут set
+  $("[set]").css({'color': 'blue', 'font-size': '24px'});
+  
+  // Елемента з атрибутом last = code
+  $("[last='code']").css({'color': 'purple', 'font-size': '24px'});
+});
+</script>
+</head>
+<body>
+<div id="wrap1">Навчальний заклад було відкрито в 
+  <div style="display: inline">1966</div>
+  році відповідно до Постанови Ради Міністрів СРСР від 
+  <span id="none"> 07</span> листопада<span id="meadow"> 1963 </span>р. №
+  <span id="protect"> 1210 </span> на виробничій базі Черкаського хімічного комбінату (зараз - ПАТ «Азот»). Перша 
+  назва - технічне училище №<span class="rainbow"> 2 </span> рм. Черкаси. В подальшому заклад реорганізовувався: у 
+  <span id="test">1984 р. </span> - у середнє професійно-технічне училище № 10 м. Черкаси.
+  <div id="fut"> у <span id="future">1991 р.</span> - вище професійне училище №10 м. Черкаси.
+  </div> 1985 року добудовано навчальний корпус <span id="sec"> № 2 </span>, у 2011р.
+  <span set id="bear">завершено </span> реконструкцію<span id="beck" last="code"> навчального </span> корпусу
+  <span id="beck" last="none"> №1 </span> ЧДБК
+</div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 4: Завдання 1-3</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .box { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  // Дані студентів у вигляді об'єктів
+  var studentsData = [
+    { id: 1, name: "Ковальчук", age: 20 },
+    { id: 2, name: "Шевченко", age: 22 },
+    { id: 3, name: "Бойко", age: 21 },
+    { id: 4, name: "Мельниченко", age: 19 },
+    { id: 5, name: "Ткач", age: 23 },
+    { id: 6, name: "Лисенко", age: 21 }
+  ];
+
+  // Генерація початкового списку
+  $.each(studentsData, function(index, student) {
+    $("#initial-list").append("<li data-id='" + student.id + "' data-name='" + student.name + "' data-age='" + student.age + "'>[" + student.id + "] " + student.name + " (" + student.age + " років)</li>");
+  });
+
+  // Завдання 1: Конвертація масивоподобних об'єктів в масив та сортування
+  var liNodes = document.getElementById('initial-list').getElementsByTagName('li');
+  var studentsArray = $.makeArray(liNodes); // Конвертація
+  
+  $("#sort-name").click(function() {
+    studentsArray.sort(function(a, b) {
+      return $(a).data("name").localeCompare($(b).data("name"));
+    });
+    $("#task1-result").empty().append(studentsArray);
+  });
+  
+  $("#sort-age").click(function() {
+    studentsArray.sort(function(a, b) {
+      return parseInt($(a).data("age")) - parseInt($(b).data("age"));
+    });
+    $("#task1-result").empty().append(studentsArray);
+  });
+
+  // Завдання 2: Визначити порядковий номер студента в масиві
+  $("#find-student").click(function() {
+    var searchName = "Бойко";
+    var targetLi = null;
+    $.each(studentsArray, function(index, el) {
+      if ($(el).data("name") === searchName) {
+        targetLi = el;
+      }
+    });
+    var index = $.inArray(targetLi, studentsArray);
+    $("#task2-result").text("Студент " + searchName + " знаходиться на індексі: " + index);
+  });
+
+  // Завдання 3: Сортування (фільтрація) за критеріями
+  $("#filter-btn").click(function() {
+    // Парні / непарні номери
+    var evenIds = $.grep(studentsArray, function(el) { return parseInt($(el).data("id")) % 2 === 0; });
+    var oddIds = $.grep(studentsArray, function(el) { return parseInt($(el).data("id")) % 2 !== 0; });
+    
+    // Вік > 21, < 21, == 21
+    var ageGt21 = $.grep(studentsArray, function(el) { return parseInt($(el).data("age")) > 21; });
+    var ageLt21 = $.grep(studentsArray, function(el) { return parseInt($(el).data("age")) < 21; });
+    var ageEq21 = $.grep(studentsArray, function(el) { return parseInt($(el).data("age")) === 21; });
+    
+    // Кількість символів у Прізвищі > 7
+    var nameGt7 = $.grep(studentsArray, function(el) { return $(el).data("name").length > 7; });
+    
+    var output = "<b>Парні id:</b> " + $(evenIds).map(function(){ return $(this).text(); }).get().join(", ") + "<br>";
+    output += "<b>Непарні id:</b> " + $(oddIds).map(function(){ return $(this).text(); }).get().join(", ") + "<br>";
+    output += "<b>Вік > 21:</b> " + $(ageGt21).map(function(){ return $(this).text(); }).get().join(", ") + "<br>";
+    output += "<b>Вік < 21:</b> " + $(ageLt21).map(function(){ return $(this).text(); }).get().join(", ") + "<br>";
+    output += "<b>Вік == 21:</b> " + $(ageEq21).map(function(){ return $(this).text(); }).get().join(", ") + "<br>";
+    output += "<b>Прізвище > 7 символів:</b> " + $(nameGt7).map(function(){ return $(this).text(); }).get().join(", ") + "<br>";
+    
+    $("#task3-result").html(output);
+  });
+
+});
+</script>
+</head>
+<body>
+
+<div class="box">
+  <h3>Початковий список студентів</h3>
+  <ul id="initial-list"></ul>
+</div>
+
+<div class="box">
+  <h3>Завдання 1</h3>
+  <button id="sort-name">Сортувати за прізвищем</button>
+  <button id="sort-age">Сортувати за віком</button>
+  <ul id="task1-result"></ul>
+</div>
+
+<div class="box">
+  <h3>Завдання 2</h3>
+  <button id="find-student">Знайти індекс студента 'Бойко'</button>
+  <p id="task2-result"></p>
+</div>
+
+<div class="box">
+  <h3>Завдання 3</h3>
+  <button id="filter-btn">Виконати фільтрацію</button>
+  <p id="task3-result"></p>
+</div>
+
+</body>
+</html>

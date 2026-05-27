@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 3: Завдання на самостійну роботу</title>
+<style>
+  body { font-family: Arial, sans-serif; line-height: 1.6; }
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  // 1. Виділити текст, що знаходиться між тегами <span></span> червоним кольором, на жовтому фоні
+  $("span").filter(function() {
+    return true; // Apply to all spans
+  }).css({"color": "red", "background-color": "yellow"});
+  
+  // 2. Текст що знаходиться між тегами <span id="first"></span>, повинен бути 18 розміру та підкресленний
+  $("span").filter("#first").css({"font-size": "18px", "text-decoration": "underline"});
+  
+  // 3. Текст що знаходиться між тегами <span id="second"></span>, повинен бути 16 розміру та напівжирний
+  $("span").filter("#second").css({"font-size": "16px", "font-weight": "bold"});
+  
+  // 4. Текст що знаходиться між тегами <span id="city"></span>, повинен бути 20 розміру та нахилений
+  $("span").filter("#city").css({"font-size": "20px", "font-style": "italic"});
+  
+  // 5. В першому списку id="list" виділити всі парні записи (2, 4), та перший і останній пункт виділити жирним шріфтом
+  $("#list li").filter(":nth-child(even)").css("background-color", "lightblue");
+  $("#list li").filter(":first-child, :last-child").css("font-weight", "bold");
+  
+  // 6. В другому списку id="two" виділити всі непарні записи (1, 3), та перший і останній пункт виділити жирним шріфтом
+  $("#two li").filter(":nth-child(odd)").css("background-color", "lightgreen");
+  $("#two li").filter(":first-child, :last-child").css("font-weight", "bold");
+});
+</script>
+</head>
+<body>
+<p>
+  <span id="first">Черкаський державний бізнес-коледж</span> було відкрито в 1966 році відповідно до Постанови Ради
+  Міністрів СРСР від 07 листопада 1963 р. № 1210 на виробничій базі <span id="second">Черкаського хімічного
+  комбінату</span> (зараз - ПАТ «Азот»). Перша назва - технічне училище № 2 <span id="city">м. Черкаси.</span> В
+  подальшому заклад реорганізовувався: у 1984 р. - у середнє професійно-технічне училище № 10 <span id="city">м.
+  Черкаси</span>, у 1991 р. - вище професійне училище № 10 <span id="city">м. Черкаси</span>. 1985 року добудовано
+  навчальний корпус № 2, у 2011р. завершено реконструкцію навчального корпусу №1.
+</p>
+
+<h3>Список 1 (list)</h3>
+<ul id="list">
+  <li> 1 елемент </li>
+  <li> 2 елемент </li>
+  <li> 3 елемент </li>
+  <li> 4 елемент </li>
+</ul>
+
+<h3>Список 2 (two)</h3>
+<ul id="two">
+  <li> 1 елемент </li>
+  <li> 2 елемент </li>
+  <li> 3 елемент </li>
+  <li> 4 елемент </li>
+</ul>
+</body>
+</html>

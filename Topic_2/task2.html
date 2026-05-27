@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 2: Завдання 2</title>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  // 1
+  $("#pmtog").css('color', 'green');
+  
+  // 2
+  $("p.pr1").css('color', 'red');
+  
+  // 3
+  $("input[value='Пофарбуйте мене в помаранчевий']").css('color', 'orange');
+  
+  // 4
+  $(".pmb1, .pmb2, .pmb3").css('color', 'blue');
+  
+  // 5
+  $(".pmtobr").css('color', 'brown');
+  
+  // 6 (Відкрийте рамку навколо третього (зліва) зображення)
+  $("img").eq(2).css({"borderStyle": "solid", "borderWidth": "2px", "borderColor": "black"});
+  
+  // 7
+  $("#iwrap input[value='Пофарбуйте мене в червоний']").css('color', 'red');
+});
+</script>
+</head>
+<body>
+<p><b> Кожне завдання зазначене цифрою повинно бути виконано за допомогою однієї jQuery команди.</b></p>
+<hr/>
+<p><b>1.</b></p>
+<p id="pmtog"> Пофарбуйте мене в зелений колір. </p>
+<p><b>2.</b></p>
+<H3 class="pr1"> Мій колір не повинен бути змінений. </H3>
+<p class="pr1"> Пофарбуйте мене в червоний колір.</p>
+<p><b>3.</b></p>
+<input type="button" value="Пофарбуйте мене в помаранчевий"/>
+<br/><br/>
+<input type="text" value="Мій колір не повинен бути змінений" />
+<br/> <br/>
+<input type="submit" value="Мій колір змінювати не потрібно" />
+<br/> <br/>
+<p><b>4.</b></p>
+<p class="pmb1"> Пофарбуйте мене в синій. </p>
+<p> Мій колір не повинен бути змінений. </p>
+<p> Мій колір не повинен бути змінений. </p>
+<p class="pmb2"> Пофарбуйте мене в синій. </p>
+<p> Мій колір не повинен бути змінений. </p>
+<p class="pmb3"> Пофарбуйте мене в синій. </p>
+<p> <b> 5. </b> </p>
+<div id="wrap1">
+<p> Мій колір не повинен бути змінений. </p>
+<p class="pmtobr"> Пофарбуйте мене в коричневий. </p>
+</div>
+<p class="pmtobr"> Мій колір не повинен бути змінений. </p>
+<p> <b> 6. Відкрийте рамку навколо третього (зліва) зображення. (Використовуйте команду css ( "borderStyle", "solid") </b> </p>
+<img src="mountimg3.jpg" style="width: 200px; height: 100px; background: lightgray;" alt="Image 1">
+<img src="mountimg1.jpg" style="width: 200px; height: 100px; background: lightgray;" alt="Image 2">
+<img src="mountimg2.jpg" style="width: 200px; height: 100px; background: lightgray;" alt="Image 3">
+<p> <b> 7. </b> </p>
+<div id="iwrap">
+<input type="button" value="Пофарбуйте мене в червоний" />
+<br/> <br/>
+<input type="text" value="Мій колір не повинен бути змінений" />
+<br/> <br/>
+<input type="submit" value="Пофарбуйте мене в червоний" />
+</div>
+</body>
+</html>

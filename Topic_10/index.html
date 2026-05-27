@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Тема 10: Операції над атрибутами</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  .box { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+  img { width: 100px; height: 100px; background-color: lightgray; margin-right: 10px; }
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+  
+  // 1. Отримати значення атрибута alt першого зображення на сторінці 
+  // і, використовуючи його, встановити значення атрибута title.
+  $("#btn1").click(function() {
+    var firstAlt = $("img").first().attr("alt");
+    $("img").first().attr("title", firstAlt);
+    alert("Title першого зображення встановлено: " + firstAlt);
+  });
+
+  // 2. Додати атрибути alt і title першому зображенню.
+  $("#btn2").click(function() {
+    $("img").first().attr({
+      "alt": "New Alt Value",
+      "title": "New Title Value"
+    });
+    alert("Атрибути додані/оновлені.");
+  });
+
+  // 3. Встановити значення атрибутів alt і title для першого зображення на сторінці.
+  $("#btn3").click(function() {
+    $("img").first().attr("alt", "Some Alt").attr("title", "Some Title");
+    alert("Значення встановлені.");
+  });
+
+  // 4. Встановити значення атрибута title, використовуючи значення його ж атрибута alt, 
+  // для кожного зображення на сторінці.
+  $("#btn4").click(function() {
+    $("img").each(function() {
+      var currentAlt = $(this).attr("alt");
+      if (currentAlt) {
+        $(this).attr("title", currentAlt);
+      }
+    });
+    alert("Title встановлено для всіх зображень на основі їх alt.");
+  });
+
+});
+</script>
+</head>
+<body>
+
+<div class="box">
+  <h3>Зображення для тестування</h3>
+  <img src="img1.jpg" alt="Зображення 1">
+  <img src="img2.jpg" alt="Зображення 2">
+  <img src="img3.jpg" alt="Зображення 3">
+</div>
+
+<div class="box">
+  <h3>Керування атрибутами</h3>
+  <button id="btn1">Завдання 1</button>
+  <button id="btn2">Завдання 2</button>
+  <button id="btn3">Завдання 3</button>
+  <button id="btn4">Завдання 4</button>
+</div>
+
+</body>
+</html>
